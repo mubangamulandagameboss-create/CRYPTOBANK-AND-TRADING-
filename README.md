@@ -6,10 +6,10 @@ Run the Node.js server with `npm start` to serve both the application and its AP
 
 ## Hosting
 
-- Public domain: `https://cryptosafeandtrading.2bd.net/`
-- Host IP: `181.214.131.53`
-- DNS: `A cryptosafeandtrading.2bd.net -> 181.214.131.53`
-- Name servers: `ns10.dnsexit.com`, `ns11.dnsexit.com`, `ns12.dnsexit.com`, `ns13.dnsexit.com`
+- `render.yaml` configures a Node.js web service with a persistent disk for the SQLite database.
+- Create the Render service from this repository, then add `cryptosafeandtrading.2bd.net` as a custom domain in Render.
+- Copy the exact DNS records Render provides into DNSExit. Do not point the domain at the previous host IP when using Render.
+- Configure provider credentials as private Render environment variables; never commit them to GitHub.
 
 ## Run the application
 
