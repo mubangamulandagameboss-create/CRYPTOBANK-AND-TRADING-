@@ -3,31 +3,1283 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#060B08" />
-    <title>CRYPTOSAFE | Crypto Bank, Automated AI Trading &amp; 3D Analysis</title>
-    <meta
-      name="description"
-      content="CRYPTOSAFE separates dedicated crypto banking custody, verified multi-network deposit addresses, and savings vaults from active trading, digit edge scanning, risk-capped AI bots, and interactive 3D WebGL analysis."
-    />
-    <meta
-      property="og:title"
-      content="CRYPTOSAFE | Crypto Bank, Automated AI Trading &amp; 3D Analysis"
-    />
-    <meta
-      property="og:description"
-      content="Segregated crypto bank custody with 9 verified deposit networks, live savings vaults, Deriv &amp; Binance WebSocket feeds, risk-capped AI bots, and interactive WebGL 3D market topology."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#071108" />
+    <title>Crypto Safe United Kingdom | Crypto Banking & AI Trading</title>
+    <meta name="description" content="Secure crypto banking, savings vaults, and risk-capped automated AI trading." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23b8f13d'/%3E%3Cpath d='M32 10 50 20v12c0 11-8 18-18 22-10-4-18-11-18-22V20l18-10Z' fill='none' stroke='%23071108' stroke-width='5'/%3E%3Cpath d='m24 33 6 6 11-13' fill='none' stroke='%23071108' stroke-width='5'/%3E%3C/svg%3E" />
+    <link rel="canonical" href="https://cryptosafeandtrading.2bd.net/" />
+    <meta property="og:url" content="https://cryptosafeandtrading.2bd.net/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #071108;
+        --ink-soft: #0d1910;
+        --paper: #f4f7ef;
+        --lime: #b8f13d;
+        --lime-2: #98d52e;
+        --mint: #dafcbb;
+        --muted: #9eaaa0;
+        --line: rgba(238, 248, 239, 0.12);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: "DM Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, a { font: inherit; }
+      button { cursor: pointer; }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+      .nav {
+        height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        z-index: 20;
+      }
+      .brand { display: flex; align-items: center; gap: 11px; font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: -0.5px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; color: var(--ink); }
+      .brand-mark svg { width: 19px; }
+      .brand em { color: var(--lime); font-style: normal; }
+      .nav-links { display: flex; align-items: center; gap: 32px; color: #bcc7bd; font-size: 14px; }
+      .nav-links a:hover { color: white; }
+      .nav-actions { display: flex; align-items: center; gap: 10px; }
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        min-height: 44px;
+        padding: 0 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 700;
+        transition: transform .2s, background .2s;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-ghost { color: var(--paper); background: transparent; border: 1px solid rgba(255,255,255,.16); }
+      .btn-lime { background: var(--lime); color: var(--ink); }
+      .menu-btn { display: none; background: transparent; border: 0; color: white; }
+
+      .hero {
+        min-height: 620px;
+        display: grid;
+        grid-template-columns: 48% 52%;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-copy { position: relative; z-index: 3; padding: 78px 0 84px; }
+      .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--lime); font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; }
+      .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px var(--lime); }
+      h1 { margin: 18px 0 22px; max-width: 620px; font-family: "Manrope", sans-serif; font-size: clamp(52px, 6vw, 84px); line-height: .96; letter-spacing: -5px; }
+      h1 span { color: var(--lime); }
+      .hero-copy p { max-width: 520px; color: #adb8af; font-size: 18px; line-height: 1.65; }
+      .hero-actions { display: flex; gap: 12px; margin-top: 34px; }
+      .hero-actions .btn { min-height: 54px; padding-inline: 24px; }
+
+      .hero-visual {
+        position: absolute;
+        width: 61%;
+        height: 100%;
+        right: -70px;
+        top: 0;
+        overflow: hidden;
+      }
+      .hero-visual:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 66% 43%, rgba(184,241,61,.16), transparent 21%),
+          linear-gradient(90deg, var(--ink) 0%, transparent 25%);
+        z-index: 2;
+      }
+      #networkCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .coin {
+        position: absolute;
+        z-index: 4;
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #111;
+        font-family: "Manrope", sans-serif;
+        font-weight: 800;
+        box-shadow: 0 18px 40px rgba(0,0,0,.35), inset 0 0 0 7px rgba(255,255,255,.18);
+        animation: float 5s ease-in-out infinite;
+      }
+      .coin-btc { right: 28%; top: 19%; background: #f7a72b; }
+      .coin-eth { right: 8%; top: 46%; background: #cbd8ff; animation-delay: -2s; }
+      .coin-sol { right: 31%; bottom: 12%; background: #64f5bd; animation-delay: -3.4s; }
+      @keyframes float { 50% { transform: translateY(-14px) rotate(4deg); } }
+
+      .ticker {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        height: 74px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+      }
+      .ticker-item { padding: 0 28px; border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+      .ticker-item:last-child { border-right: 0; }
+      .asset { display: flex; align-items: center; gap: 10px; }
+      .asset-icon { width: 34px; height: 34px; border-radius: 50%; background: #222c24; display: grid; place-items: center; color: var(--lime); font-family: "Manrope"; font-size: 12px; }
+      .asset-name strong, .asset-name small { display: block; }
+      .asset-name strong { font-size: 14px; }
+      .asset-name small { color: var(--muted); font-size: 11px; margin-top: 2px; }
+      .asset-price { text-align: right; }
+      .asset-price strong { display: block; font-family: "IBM Plex Mono"; font-size: 13px; }
+      .asset-price small { color: var(--lime); font-size: 11px; }
+
+      .section { padding: 110px 0; }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 38px; }
+      .section-heading h2 { margin: 10px 0 0; font-family: "Manrope"; font-size: clamp(38px, 5vw, 62px); line-height: 1; letter-spacing: -3px; }
+      .section-heading p { max-width: 420px; color: var(--muted); line-height: 1.7; }
+
+      .bank-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 16px; }
+      .card { border: 1px solid var(--line); border-radius: 22px; background: #0a120b; overflow: hidden; }
+      .balance-card { min-height: 390px; padding: 34px; background: linear-gradient(145deg, #111c12, #091009); position: relative; }
+      .card-label { color: var(--muted); font-size: 13px; }
+      .balance-row { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+      .balance { font-family: "Manrope"; font-size: clamp(42px, 6vw, 68px); letter-spacing: -4px; }
+      .balance small { color: var(--muted); font-size: 16px; letter-spacing: 0; }
+      .hide-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: white; }
+      #chart { width: 100%; height: 205px; margin-top: 8px; }
+      .vault-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--lime); color: var(--ink); }
+      .vault-top { display: flex; justify-content: space-between; align-items: start; }
+      .vault-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(7,17,8,.1); display: grid; place-items: center; }
+      .vault-card .card-label { color: #4c631f; }
+      .apy { font-family: "Manrope"; font-size: 58px; line-height: 1; letter-spacing: -4px; }
+      .apy span { font-size: 22px; }
+      .vault-bottom { display: flex; align-items: center; justify-content: space-between; }
+      .vault-bottom strong { display: block; font-family: "Manrope"; }
+      .vault-bottom small { color: #4c631f; }
+      .vault-arrow { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: white; display: grid; place-items: center; }
+
+      .features { background: #edf2e7; color: var(--ink); }
+      .features .eyebrow { color: #668c20; }
+      .features .section-heading p { color: #697267; }
+      .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .feature { min-height: 310px; border-radius: 18px; border: 1px solid #d7ddcf; padding: 28px; background: #f7f9f2; display: flex; flex-direction: column; justify-content: space-between; }
+      .feature-index { color: #8b9587; font-family: "IBM Plex Mono"; font-size: 12px; }
+      .feature-symbol { width: 58px; height: 58px; border-radius: 50%; background: #dff2c8; display: grid; place-items: center; margin: auto 0; }
+      .feature-symbol svg { width: 28px; }
+      .feature h3 { margin: 20px 0 8px; font-family: "Manrope"; font-size: 24px; letter-spacing: -1px; }
+      .feature p { margin: 0; color: #697267; line-height: 1.6; }
+
+      .trading { display: grid; grid-template-columns: .75fr 1.25fr; gap: 24px; align-items: stretch; }
+      .trading-copy { padding: 44px 20px 44px 0; }
+      .trading-copy h2 { margin: 14px 0 20px; font-family: "Manrope"; font-size: 58px; line-height: 1; letter-spacing: -3px; }
+      .trading-copy p { color: var(--muted); line-height: 1.7; }
+      .trade-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 34px; }
+      .trade-stat { border-top: 1px solid var(--line); padding-top: 16px; }
+      .trade-stat strong { display: block; font-family: "Manrope"; font-size: 30px; }
+      .trade-stat span { color: var(--muted); font-size: 12px; }
+      .terminal { min-height: 480px; border-radius: 22px; border: 1px solid var(--line); background: #090f0a; padding: 18px; }
+      .terminal-head { height: 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+      .pair { display: flex; align-items: center; gap: 9px; font-weight: 700; }
+      .live { color: var(--lime); font-family: "IBM Plex Mono"; font-size: 10px; display: flex; align-items: center; gap: 6px; }
+      .live i { width: 6px; height: 6px; background: var(--lime); border-radius: 50%; }
+      .terminal-tabs { display: flex; gap: 4px; margin: 16px 0 8px; }
+      .terminal-tab { border: 0; border-radius: 8px; background: transparent; color: var(--muted); padding: 8px 12px; font-size: 12px; }
+      .terminal-tab.active { background: #182218; color: white; }
+      #tradeChart { width: 100%; height: 310px; }
+      .terminal-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); height: 58px; }
+      .terminal-foot strong { font-family: "IBM Plex Mono"; font-size: 18px; }
+      .terminal-foot span { color: var(--lime); font-size: 12px; }
+      .dashboard { margin: 110px 0; border: 1px solid var(--line); border-radius: 24px; background: #080e09; overflow: hidden; }
+      .dashboard-top { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 0 20px; }
+      .dashboard-brand { display: flex; align-items: center; gap: 10px; font-family: "Manrope"; font-weight: 800; }
+      .dashboard-status { display: flex; align-items: center; gap: 8px; color: var(--lime); font-family: "IBM Plex Mono"; font-size: 11px; }
+      .dashboard-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+      .dashboard-body { display: grid; grid-template-columns: 180px 1fr; min-height: 620px; }
+      .dashboard-sidebar { border-right: 1px solid var(--line); padding: 18px 12px; }
+      .dash-tab { width: 100%; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); display: flex; align-items: center; gap: 10px; padding: 0 12px; text-align: left; margin-bottom: 4px; }
+      .dash-tab.active { background: #182218; color: white; }
+      .dash-tab span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: rgba(184,241,61,.09); color: var(--lime); }
+      .dashboard-view { padding: 24px; min-width: 0; }
+      .dash-header { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+      .dash-header h3 { margin: 5px 0 0; font-family: "Manrope"; font-size: 28px; }
+      .dash-header small { color: var(--muted); }
+      .dash-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+      .dash-card { min-height: 126px; border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #0b120c; }
+      .dash-card small { color: var(--muted); }
+      .dash-card strong { display: block; margin-top: 14px; font-family: "Manrope"; font-size: 24px; }
+      .dash-card em { display: block; margin-top: 7px; color: var(--lime); font-style: normal; font-size: 11px; }
+      .dash-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 12px; }
+      .dash-panel { border: 1px solid var(--line); border-radius: 14px; background: #0b120c; padding: 16px; }
+      .panel-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+      .panel-title strong { font-family: "Manrope"; }
+      .panel-title span { color: var(--lime); font-size: 11px; }
+      #portfolioChart { width: 100%; height: 230px; }
+      .bot-list { display: grid; gap: 8px; }
+      .bot-row { min-height: 62px; border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 8px 10px; }
+      .bot-row strong, .bot-row small { display: block; }
+      .bot-row strong { font-size: 13px; }
+      .bot-row small { color: var(--muted); margin-top: 3px; }
+      .bot-profit { color: var(--lime); font-family: "IBM Plex Mono"; font-size: 11px; }
+      .bot-toggle { width: 42px; height: 24px; border: 0; border-radius: 999px; background: #263027; padding: 3px; }
+      .bot-toggle i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #7d887e; transition: transform .2s, background .2s; }
+      .bot-toggle.active { background: var(--lime); }
+      .bot-toggle.active i { transform: translateX(18px); background: var(--ink); }
+      .bank-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+      .bank-action { height: 70px; border: 1px solid var(--line); border-radius: 12px; background: #09110a; color: white; }
+      .bank-action.active { border-color: var(--lime); background: #151f16; }
+      .swap-grid { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 8px; align-items: end; }
+      .swap-field label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 7px; }
+      .swap-field select, .swap-field input { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: #09110a; color: white; padding: 0 12px; }
+      .swap-arrow { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--lime); margin-bottom: 2px; }
+      .conversion-card { margin-top: 16px; border: 1px solid var(--line); border-radius: 18px; background: #0a120b; padding: 22px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; align-items: end; }
+      .conversion-card label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 7px; }
+      .conversion-card input, .conversion-card select { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: #09110a; color: white; padding: 0 12px; }
+      .conversion-result { min-height: 48px; display: grid; place-items: center; border-radius: 10px; background: var(--lime); color: var(--ink); font-family: "IBM Plex Mono"; font-size: 12px; }
+      .live-feed-note { grid-column: 1 / -1; color: var(--muted); font-size: 11px; }
+      .market-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+      .market-tab { border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); height: 36px; padding: 0 14px; font-size: 12px; }
+      .market-tab.active { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+      .ai-launcher { position: fixed; right: 22px; bottom: 22px; z-index: 45; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--lime); color: var(--ink); box-shadow: 0 14px 40px rgba(0,0,0,.35); font-size: 22px; }
+      .ai-panel { position: fixed; z-index: 46; right: 22px; bottom: 88px; width: min(360px, calc(100% - 44px)); height: 470px; border: 1px solid var(--line); border-radius: 18px; background: #0b120c; box-shadow: 0 24px 80px rgba(0,0,0,.55); display: none; flex-direction: column; overflow: hidden; }
+      .ai-panel.open { display: flex; }
+      .ai-head { height: 58px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+      .ai-head strong { font-family: "Manrope"; }
+      .ai-head span { color: var(--lime); font-size: 10px; }
+      .ai-close { border: 0; background: transparent; color: white; font-size: 20px; }
+      .ai-messages { flex: 1; overflow-y: auto; padding: 14px; display: grid; align-content: start; gap: 8px; }
+      .ai-message { max-width: 88%; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+      .ai-message.bot { background: #182218; justify-self: start; }
+      .ai-message.user { background: var(--lime); color: var(--ink); justify-self: end; }
+      .ai-input { display: grid; grid-template-columns: 1fr 42px; gap: 8px; border-top: 1px solid var(--line); padding: 10px; }
+      .ai-input input { min-width: 0; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: #09110a; color: white; padding: 0 12px; outline: none; }
+      .ai-input button { border: 0; border-radius: 10px; background: var(--lime); color: var(--ink); }
+
+      .cta { padding: 100px 0; }
+      .cta-box { min-height: 390px; border-radius: 26px; background: var(--lime); color: var(--ink); display: grid; grid-template-columns: 1fr 280px; align-items: center; padding: 56px 64px; position: relative; overflow: hidden; }
+      .cta-box:after { content: ""; position: absolute; right: -90px; width: 400px; height: 400px; border: 1px solid rgba(7,17,8,.16); border-radius: 50%; box-shadow: 0 0 0 55px rgba(7,17,8,.04), 0 0 0 110px rgba(7,17,8,.035); }
+      .cta-box h2 { max-width: 700px; margin: 12px 0 28px; font-family: "Manrope"; font-size: clamp(48px, 6vw, 72px); line-height: .98; letter-spacing: -4px; }
+      .cta-box .btn { position: relative; z-index: 2; background: var(--ink); color: white; min-height: 54px; }
+      footer { border-top: 1px solid var(--line); min-height: 150px; display: flex; align-items: center; }
+      .footer-inner { display: flex; align-items: center; justify-content: space-between; }
+      .footer-links { display: flex; gap: 24px; color: var(--muted); font-size: 13px; }
+
+      .modal { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(3,8,4,.75); backdrop-filter: blur(8px); padding: 20px; }
+      .modal.open { display: grid; }
+      .modal-card { width: min(440px, 100%); border: 1px solid var(--line); border-radius: 20px; background: #101812; padding: 28px; }
+      .modal-head { display: flex; justify-content: space-between; align-items: center; }
+      .modal-head h3 { margin: 0; font-family: "Manrope"; }
+      .close-modal { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: white; }
+      .modal-copy { color: var(--muted); line-height: 1.6; }
+      .modal-fields { display: grid; gap: 10px; margin: 20px 0; }
+      .modal-fields input { height: 48px; border: 1px solid var(--line); border-radius: 10px; background: #09110a; color: white; padding: 0 14px; outline: none; }
+      .modal-fields input:focus { border-color: var(--lime); }
+      .modal-card .btn { width: 100%; }
+      .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+      .social-btn { min-height: 46px; border: 1px solid var(--line); border-radius: 10px; background: #09110a; color: white; display: flex; align-items: center; justify-content: center; gap: 8px; }
+      .social-btn:hover { border-color: rgba(184,241,61,.55); }
+      .social-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; margin: 14px 0; }
+      .social-divider:before, .social-divider:after { content: ""; height: 1px; flex: 1; background: var(--line); }
+      .auth-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 14px 0; padding: 4px; border: 1px solid var(--line); border-radius: 11px; }
+      .auth-tab { height: 38px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+      .auth-tab.active { background: #182218; color: white; }
+      .phone-fields { display: none; grid-template-columns: 122px 1fr; gap: 8px; margin-bottom: 10px; }
+      .phone-fields.active { display: grid; }
+      .phone-fields select, .phone-fields input, .otp-field { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: #09110a; color: white; padding: 0 12px; outline: none; }
+      .otp-row { display: none; margin-bottom: 10px; }
+      .otp-row.active { display: block; }
+      .withdrawal-requests { margin-top: 16px; display: grid; gap: 8px; }
+      .withdrawal-item { border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.5; }
+      .withdrawal-item strong { color: var(--lime); }
+      .deposit-modal { width: min(520px, 100%); max-height: 90vh; overflow-y: auto; }
+      .deposit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+      .network-btn { min-height: 76px; border: 1px solid var(--line); border-radius: 12px; background: #09110a; color: white; padding: 10px 6px; font-size: 12px; }
+      .network-btn span { display: block; margin: 0 auto 7px; width: 30px; height: 30px; border-radius: 8px; background: #17231a; display: grid; place-items: center; color: var(--lime); font-family: "Manrope"; font-size: 11px; }
+      .network-btn.active { border-color: var(--lime); background: #151f16; }
+      .deposit-address { border: 1px solid var(--line); border-radius: 12px; background: #09110a; padding: 14px; }
+      .deposit-address small { color: var(--muted); display: block; margin-bottom: 8px; }
+      .address-row { display: grid; grid-template-columns: 1fr 44px; gap: 8px; align-items: center; }
+      .address-text { font-family: "IBM Plex Mono"; font-size: 12px; line-height: 1.5; word-break: break-all; }
+      .copy-address { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--lime); color: var(--ink); font-size: 18px; }
+      .deposit-warning { margin: 12px 0 0; border-radius: 10px; background: #2a2414; color: #f2dba8; padding: 12px 14px; font-size: 12px; line-height: 1.5; }
+      .balance-actions { margin-top: 18px; display: flex; gap: 8px; }
+      .balance-actions .btn { min-height: 42px; }
+
+      @media (max-width: 900px) {
+        .shell { width: min(100% - 32px, 1180px); }
+        .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 24px 16px; background: #09110a; border-bottom: 1px solid var(--line); flex-direction: column; }
+        .nav-links.open { display: flex; }
+        .menu-btn { display: block; }
+        .nav-actions .btn-ghost { display: none; }
+        .hero { grid-template-columns: 1fr; min-height: 660px; }
+        .hero-copy { padding-top: 110px; }
+        .hero-visual { opacity: .38; width: 100%; right: -30%; }
+        .hero-copy p { max-width: 480px; }
+        .ticker { grid-template-columns: repeat(2, 1fr); height: 148px; }
+        .ticker-item:nth-child(2) { border-right: 0; }
+        .ticker-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+        .bank-grid, .trading { grid-template-columns: 1fr; }
+        .vault-card { min-height: 300px; }
+        .feature-grid { grid-template-columns: 1fr; }
+        .feature { min-height: 260px; }
+        .trading-copy { padding-right: 0; }
+        .cta-box { grid-template-columns: 1fr; padding: 44px 36px; }
+        .cta-box:after { right: -240px; bottom: -230px; }
+      }
+      @media (max-width: 560px) {
+        .shell { width: calc(100% - 24px); }
+        .nav { height: 68px; }
+        .nav-actions .btn-lime { display: none; }
+        .nav-links { top: 68px; }
+        h1 { font-size: 52px; letter-spacing: -3px; }
+        .hero { min-height: 650px; }
+        .hero-actions { flex-direction: column; align-items: stretch; }
+        .ticker { grid-template-columns: 1fr 1fr; }
+        .ticker-item { padding: 0 12px; }
+        .ticker-item:nth-child(n+3) { display: none; }
+        .section { padding: 76px 0; }
+        .section-heading { display: block; }
+        .section-heading h2 { font-size: 42px; }
+        .section-heading p { margin-top: 18px; }
+        .balance-card { padding: 24px 18px; }
+        .balance { font-size: 42px; letter-spacing: -2px; }
+        .trading-copy h2 { font-size: 44px; }
+        .terminal { padding: 12px; min-height: 430px; }
+        #tradeChart { height: 260px; }
+        .cta { padding: 60px 0; }
+        .cta-box { padding: 38px 24px; min-height: 360px; }
+        .cta-box h2 { font-size: 48px; letter-spacing: -3px; }
+        .footer-inner { padding: 32px 0; align-items: flex-start; flex-direction: column; gap: 28px; }
+      }
+    </style>
   </head>
-  <body class="bg-[#060b08] text-[#eff8f0] antialiased selection:bg-[#b6ff36] selection:text-[#071008]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <header class="shell">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Crypto Safe United Kingdom home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          CRYPTO<em>SAFE UK</em>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#bank">Bank</a>
+          <a href="#features">Vault</a>
+          <a href="#trading">Trading</a>
+          <a href="#markets">Markets</a>
+          <a href="#" data-bank>Wallet</a>
+          <a href="#" data-deposit>Deposit</a>
+        </div>
+        <div class="nav-actions">
+          <button class="btn btn-ghost" data-modal="login">Sign in</button>
+          <button class="btn btn-lime" data-modal="signup">Open account</button>
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><i></i> The future of digital wealth</div>
+          <h1>Secure.<br>Trade. <span>Grow.</span></h1>
+          <p>One intelligent platform for crypto custody, high-yield savings, and automated trading. Built for clarity. Designed for control.</p>
+          <div class="hero-actions">
+            <button class="btn btn-lime" data-modal="signup">Start with $100 <span>→</span></button>
+            <a class="btn btn-ghost" href="#trading">Explore platform</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="networkCanvas"></canvas>
+          <div class="coin coin-btc">₿</div>
+          <div class="coin coin-eth">◆</div>
+          <div class="coin coin-sol">S</div>
+        </div>
+      </section>
+
+      <div class="ticker shell" id="markets">
+        <div class="ticker-item">
+          <div class="asset"><span class="asset-icon">₿</span><span class="asset-name"><strong>BTC</strong><small>Bitcoin</small></span></div>
+          <span class="asset-price"><strong id="btcPrice">Loading…</strong><small id="btcChange">Connecting</small></span>
+        </div>
+        <div class="ticker-item">
+          <div class="asset"><span class="asset-icon">◆</span><span class="asset-name"><strong>ETH</strong><small>Ethereum</small></span></div>
+          <span class="asset-price"><strong id="ethPrice">Loading…</strong><small id="ethChange">Connecting</small></span>
+        </div>
+        <div class="ticker-item">
+          <div class="asset"><span class="asset-icon">S</span><span class="asset-name"><strong>SOL</strong><small>Solana</small></span></div>
+          <span class="asset-price"><strong id="solPrice">Loading…</strong><small id="solChange">Connecting</small></span>
+        </div>
+        <div class="ticker-item">
+          <div class="asset"><span class="asset-icon">$</span><span class="asset-name"><strong>USDC</strong><small>USD Coin</small></span></div>
+          <span class="asset-price"><strong id="usdcPrice">Loading…</strong><small id="usdcChange">Connecting</small></span>
+        </div>
+      </div>
+
+      <section class="dashboard shell" id="dashboard">
+        <div class="dashboard-top">
+          <div class="dashboard-brand"><span class="brand-mark">CS</span> CryptoSafe Trading</div>
+          <div class="dashboard-status"><i></i> All systems operational</div>
+        </div>
+        <div class="dashboard-body">
+          <aside class="dashboard-sidebar">
+            <button class="dash-tab active" data-dash="overview"><span>⌂</span> Overview</button>
+            <button class="dash-tab" data-dash="portfolio"><span>◫</span> Portfolio</button>
+            <button class="dash-tab" data-dash="bots"><span>✦</span> Trading bots</button>
+            <button class="dash-tab" data-dash="markets"><span>↗</span> Markets</button>
+            <button class="dash-tab" data-dash="history"><span>↺</span> History</button>
+          </aside>
+          <div class="dashboard-view">
+            <div class="dash-header">
+              <div><small>Good morning</small><h3 id="dashWelcome">Crypto account</h3></div>
+              <button class="btn btn-lime" data-deposit>Deposit crypto</button>
+            </div>
+            <div class="dash-cards">
+              <article class="dash-card"><small>Total balance</small><strong>$84,290.42</strong><em>+12.8% this month</em></article>
+              <article class="dash-card"><small>Trading profit</small><strong>$6,184.20</strong><em>+3.42% today</em></article>
+              <article class="dash-card"><small>Active bots</small><strong>4 / 6</strong><em>All risk limits on</em></article>
+            </div>
+            <div class="dash-grid">
+              <article class="dash-panel">
+                <div class="panel-title"><strong>Portfolio performance</strong><span>Live</span></div>
+                <canvas id="portfolioChart"></canvas>
+              </article>
+              <article class="dash-panel">
+                <div class="panel-title"><strong>AI strategy bots</strong><span>4 running</span></div>
+                <div class="bot-list">
+                  <div class="bot-row"><div><strong>Momentum Pro</strong><small>BTC / USDT</small></div><span class="bot-profit">+$842</span><button class="bot-toggle active" aria-label="Toggle Momentum Pro"><i></i></button></div>
+                  <div class="bot-row"><div><strong>Trend AI</strong><small>EUR / USD</small></div><span class="bot-profit">+$316</span><button class="bot-toggle active" aria-label="Toggle Trend AI"><i></i></button></div>
+                  <div class="bot-row"><div><strong>Index Alpha</strong><small>S&P 500</small></div><span class="bot-profit">+$208</span><button class="bot-toggle" aria-label="Toggle Index Alpha"><i></i></button></div>
+                  <div class="bot-row"><div><strong>Volatility Guard</strong><small>Gold / USD</small></div><span class="bot-profit">+$94</span><button class="bot-toggle active" aria-label="Toggle Volatility Guard"><i></i></button></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="bank">
+        <div class="section-heading">
+          <div><div class="eyebrow"><i></i> Crypto banking</div><h2>Your money, mapped.</h2></div>
+          <p>Move, store, and track digital assets with a clean view of every balance and every network.</p>
+        </div>
+        <div class="bank-grid">
+          <article class="card balance-card">
+            <div class="card-label">Total portfolio balance</div>
+            <div class="balance-row">
+              <div class="balance">$84,290.<small>42</small></div>
+              <button class="hide-btn" id="hideBalance" aria-label="Hide balance">◉</button>
+            </div>
+            <div class="balance-actions">
+              <button class="btn btn-lime" data-deposit>Deposit crypto</button>
+            </div>
+            <canvas id="chart"></canvas>
+          </article>
+          <article class="card vault-card">
+            <div class="vault-top">
+              <div><div class="card-label">Savings vault</div></div>
+              <span class="vault-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 10h14v10H5zM8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <div class="apy">8.6<span>% APY</span></div>
+            <div class="vault-bottom"><div><strong>$24,810.00</strong><small>USDC Vault</small></div><a class="vault-arrow" href="#features" aria-label="View vault">→</a></div>
+          </article>
+        </div>
+        <div class="conversion-card">
+          <div><label>Crypto</label><select id="convertCrypto"><option value="bitcoin">BTC</option><option value="ethereum">ETH</option><option value="solana">SOL</option><option value="usd-coin">USDC</option></select></div>
+          <div><label>Amount</label><input id="convertAmount" type="number" min="0" step="0.0001" value="1" /></div>
+          <div><label>Local currency</label><select id="convertCurrency">
+            <option value="usd">USD - US Dollar</option><option value="eur">EUR - Euro</option><option value="gbp">GBP - Pound</option><option value="jpy">JPY - Yen</option><option value="cny">CNY - Yuan</option><option value="ngn">NGN - Naira</option><option value="zar">ZAR - Rand</option><option value="kes">KES - Shilling</option><option value="ugx">UGX - Shilling</option><option value="ghs">GHS - Cedi</option><option value="inr">INR - Rupee</option><option value="aud">AUD - Dollar</option><option value="cad">CAD - Dollar</option>
+          </select></div>
+          <div class="conversion-result" id="conversionResult">$97,420.00</div>
+          <div class="live-feed-note" id="rateStatus">Live crypto reference rates · refreshed every 60 seconds</div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="section shell">
+          <div class="section-heading">
+            <div><div class="eyebrow"><i></i> Built differently</div><h2>One platform. Every move.</h2></div>
+            <p>A secure foundation for every stage of your digital wealth journey.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="feature-index">01 / CUSTODY</div>
+              <div class="feature-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+              <h3>Verified custody</h3>
+              <p>Assets protected with multi-signature security and segregated accounts.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-index">02 / NETWORKS</div>
+              <div class="feature-symbol"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="6" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="6" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/><path d="m7 7 3 3m4 0 3-3m-3 7 3 3m-7 0-3-3" stroke="currentColor" stroke-width="1.5"/></svg></div>
+              <h3>9 secure networks</h3>
+              <p>Deposit across leading blockchains from one clear, verified address.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-index">03 / AUTOMATION</div>
+              <div class="feature-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V9m5 9V5m5 13v-6m5 6V3" stroke="currentColor" stroke-width="1.8"/><path d="m3 14 6-5 5 3 7-7" stroke="currentColor" stroke-width="1.8"/></svg></div>
+              <h3>Risk-capped bots</h3>
+              <p>AI strategies with limits you control, transparent execution, and 24/7 monitoring.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell trading" id="trading">
+        <div class="trading-copy">
+          <div class="eyebrow"><i></i> AI trading</div>
+          <h2>Put markets to work.</h2>
+          <p>Deploy adaptive strategies that react to volatility while respecting the risk limits you set.</p>
+          <div class="trade-stats">
+            <div class="trade-stat"><strong>24/7</strong><span>Market monitoring</span></div>
+            <div class="trade-stat"><strong>1.8s</strong><span>Average execution</span></div>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head">
+            <div class="pair"><span class="asset-icon">₿</span> BTC / USDT</div>
+            <span class="live"><i></i> Live</span>
+          </div>
+          <div class="market-tabs">
+            <button class="market-tab active" data-market="BTC / USDT" data-price="$97,420.18" data-kind="crypto">Crypto</button>
+            <button class="market-tab" data-market="EUR / USD" data-price="1.1742" data-kind="forex">Forex</button>
+            <button class="market-tab" data-market="S&P 500" data-price="6,156.20" data-kind="index">Indices</button>
+            <button class="market-tab" data-market="XAU / USD" data-price="$3,331.40" data-kind="commodity">Gold</button>
+          </div>
+          <div class="terminal-tabs">
+            <button class="terminal-tab active" data-range="1D">1D</button>
+            <button class="terminal-tab" data-range="1W">1W</button>
+            <button class="terminal-tab" data-range="1M">1M</button>
+            <button class="terminal-tab" data-range="1Y">1Y</button>
+          </div>
+          <canvas id="tradeChart"></canvas>
+          <div class="terminal-foot"><div><span>BTC price</span><br><strong>$97,420.18</strong></div><span>+2.84% today</span></div>
+        </div>
+      </section>
+
+      <section class="cta shell">
+        <div class="cta-box">
+          <div>
+            <div class="eyebrow" style="color:#536f1c"><i style="background:#536f1c"></i> Ready when you are</div>
+            <h2>Build your digital wealth.</h2>
+            <button class="btn" data-modal="signup">Open your account <span>→</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <a class="brand" href="#"><span class="brand-mark">CS</span>CRYPTO<em>SAFE UK</em></a>
+        <div class="footer-links"><span>Crypto Safe United Kingdom · Down Street, London, England</span><a href="#">Security</a><a href="#">Legal</a><a href="#">Privacy</a><a href="https://cryptosafeandtrading.2bd.net/">cryptosafeandtrading.2bd.net</a><span>© 2026 CRYPTO SAFE UK</span></div>
+      </div>
+    </footer>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-head"><h3 id="modalTitle">Open your account</h3><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+        <p class="modal-copy" id="modalCopy">Create a secure account to explore CRYPTOSAFE.</p>
+        <form id="accountForm">
+          <div class="social-grid">
+            <button class="social-btn" type="button" data-provider="Google"><span>G</span> Google</button>
+            <button class="social-btn" type="button" data-provider="Apple"><span>●</span> Apple</button>
+            <button class="social-btn" type="button" data-provider="Facebook"><span>f</span> Facebook</button>
+            <button class="social-btn" type="button" data-provider="X"><span>𝕏</span> X</button>
+          </div>
+          <div class="social-divider">or continue with</div>
+          <div class="auth-tabs">
+            <button class="auth-tab active" type="button" data-auth="email">Email</button>
+            <button class="auth-tab" type="button" data-auth="phone">Phone</button>
+          </div>
+          <div class="modal-fields" id="emailFields">
+            <input type="email" name="email" placeholder="Email address" required />
+            <input type="password" name="password" placeholder="Password" minlength="8" required />
+          </div>
+          <div class="phone-fields" id="phoneFields">
+            <select id="countryCode" aria-label="Country calling code"></select>
+            <input type="tel" id="phoneNumber" placeholder="Phone number" autocomplete="tel-national" />
+          </div>
+          <div class="otp-row" id="otpRow">
+            <input class="otp-field" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit verification code" />
+          </div>
+          <button class="btn btn-lime" type="submit" id="authSubmit">Continue</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="depositTitle">
+      <div class="modal-card deposit-modal">
+        <div class="modal-head"><h3 id="depositTitle">Deposit crypto</h3><button class="close-modal" id="closeDeposit" aria-label="Close">×</button></div>
+        <div class="deposit-grid" id="depositNetworks">
+          <button class="network-btn active" data-network="BTC"><span>₿</span>Bitcoin</button>
+          <button class="network-btn" data-network="ETH"><span>◆</span>Ethereum</button>
+          <button class="network-btn" data-network="SOL"><span>S</span>Solana</button>
+          <button class="network-btn" data-network="BNB_BSC"><span>BNB</span>BNB Chain</button>
+          <button class="network-btn" data-network="ARB_ETH"><span>ARB</span>Arbitrum</button>
+          <button class="network-btn" data-network="TRX"><span>T</span>TRON</button>
+          <button class="network-btn" data-network="XRP"><span>X</span>XRP</button>
+          <button class="network-btn" data-network="ZEC"><span>Z</span>Zcash</button>
+          <button class="network-btn" data-network="HYPE"><span>H</span>HyperEVM</button>
+        </div>
+        <div class="deposit-address">
+          <small id="depositNetworkName">Bitcoin address</small>
+          <div class="address-row">
+            <div class="address-text" id="depositAddress">Sign in and complete identity verification to get your personal deposit address.</div>
+            <button class="copy-address" id="copyAddress" aria-label="Copy address">⧉</button>
+          </div>
+        </div>
+        <p class="deposit-warning" id="depositWarning">Only send Bitcoin assets to this address. Sending another asset may result in permanent loss.</p>
+      </div>
+    </div>
+
+    <div class="modal" id="bankModal" role="dialog" aria-modal="true" aria-labelledby="bankTitle">
+      <div class="modal-card deposit-modal">
+        <div class="modal-head"><h3 id="bankTitle">Crypto wallet</h3><button class="close-modal" id="closeBank" aria-label="Close">×</button></div>
+        <div class="bank-actions">
+          <button class="bank-action active" data-bank-action="deposit">Deposit</button>
+          <button class="bank-action" data-bank-action="sell">Sell</button>
+          <button class="bank-action" data-bank-action="swap">Swap</button>
+          <button class="bank-action" data-bank-action="withdraw">Withdraw</button>
+        </div>
+        <div id="bankDepositView">
+          <div class="deposit-address"><small>Personal Fireblocks custody wallet</small><div class="address-row"><div class="address-text">Your personal receive addresses appear after sign-in and approved identity verification.</div></div></div>
+          <p class="deposit-warning">Deposits are cryptocurrency only. Crypto networks and assets must match the selected address.</p>
+          <div class="withdrawal-requests" id="depositActivity" aria-live="polite"></div>
+          <p class="modal-copy">Deposit activity appears after an agent verifies the transaction on its blockchain and records it.</p>
+        </div>
+        <div id="bankSellView" style="display:none">
+          <div class="modal-fields"><select id="sellAsset"><option>BTC</option><option>ETH</option><option>SOL</option><option>USDC</option></select><input id="sellAmount" type="number" min="0" step="0.0001" placeholder="Amount to sell" /></div>
+          <button class="btn btn-lime" id="sellConfirm">Review sale</button>
+        </div>
+        <div id="bankSwapView" style="display:none">
+          <div class="swap-grid">
+            <div class="swap-field"><label>You pay</label><select id="swapFrom"><option>BTC</option><option>ETH</option><option>SOL</option></select><input id="swapAmount" type="number" min="0" step="0.0001" placeholder="0.00" /></div>
+            <button class="swap-arrow" id="swapArrow" aria-label="Reverse assets">⇄</button>
+            <div class="swap-field"><label>You receive</label><select id="swapTo"><option>ETH</option><option>USDC</option><option>SOL</option></select><input id="swapEstimate" type="text" value="0.00" readonly /></div>
+          </div>
+          <button class="btn btn-lime" id="swapConfirm" style="margin-top:14px">Review exchange</button>
+        </div>
+        <div id="bankWithdrawView" style="display:none">
+          <p class="modal-copy">Submit a withdrawal request for manual review. This does not transfer funds automatically.</p>
+          <div class="modal-fields">
+            <select id="withdrawAsset"><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option><option value="BNB_BSC">BNB Smart Chain</option><option value="XRP">XRP</option><option value="TRX">TRON</option><option value="ZEC">ZEC</option></select>
+            <input id="withdrawAmount" type="number" min="0" step="0.00000001" placeholder="Amount" />
+            <input id="withdrawDestination" type="text" maxlength="200" placeholder="Destination wallet address" />
+            <input id="withdrawCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Verification code" />
+          </div>
+          <button class="btn btn-ghost" id="withdrawOtp">Send withdrawal OTP</button>
+          <button class="btn btn-lime" id="withdrawSubmit" style="margin-top:8px">Submit manual review request</button>
+          <p class="modal-copy" id="withdrawStatus" role="status"></p>
+          <div class="withdrawal-requests" id="withdrawalRequests" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="ai-launcher" id="aiLauncher" aria-label="Open AI assistant">✦</button>
+    <aside class="ai-panel" id="aiPanel" aria-label="AI assistant">
+      <div class="ai-head"><div><strong>CRYPTOSAFE AI</strong><br><span>Online · 24/7</span></div><button class="ai-close" id="aiClose" aria-label="Close">×</button></div>
+      <div class="ai-messages" id="aiMessages"><div class="ai-message bot">Hello. I can help with deposits, crypto sales, swaps, trading bots, or account verification.</div></div>
+      <form class="ai-input" id="aiForm"><input id="aiQuestion" placeholder="Ask about your account…" autocomplete="off" /><button type="submit" aria-label="Send">→</button></form>
+    </aside>
+
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+      menuBtn.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open);
+      });
+      navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+      const modal = document.getElementById("modal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalCopy = document.getElementById("modalCopy");
+      document.querySelectorAll("[data-modal]").forEach(button => button.addEventListener("click", () => {
+        const login = button.dataset.modal === "login";
+        modalTitle.textContent = login ? "Welcome back" : "Open your account";
+        modalCopy.textContent = login ? "Sign in to manage your portfolio." : "Create a secure account to explore CRYPTOSAFE.";
+        modal.classList.add("open");
+      }));
+      document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", event => { if (event.target === modal) modal.classList.remove("open"); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape") modal.classList.remove("open"); });
+
+      let balanceHidden = false;
+      document.getElementById("hideBalance").addEventListener("click", event => {
+        balanceHidden = !balanceHidden;
+        document.querySelector(".balance").innerHTML = balanceHidden ? "$••••••<small>.••</small>" : "$84,290.<small>42</small>";
+        event.currentTarget.textContent = balanceHidden ? "○" : "◉";
+      });
+
+      function setupCanvas(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, width: rect.width, height: rect.height };
+      }
+
+      function drawPortfolio() {
+        const canvas = document.getElementById("chart");
+        const { ctx, width, height } = setupCanvas(canvas);
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = "rgba(220,240,223,.08)";
+        ctx.lineWidth = 1;
+        for (let y = 20; y < height; y += 46) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+        const points = [72,68,78,63,58,66,48,52,43,39,46,34,38,26,31,20,24,14];
+        const gradient = ctx.createLinearGradient(0, 0, 0, height);
+        gradient.addColorStop(0, "rgba(184,241,61,.22)");
+        gradient.addColorStop(1, "rgba(184,241,61,0)");
+        ctx.beginPath();
+        points.forEach((p, i) => {
+          const x = i * (width / (points.length - 1));
+          const y = p * 2.15;
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.beginPath();
+        points.forEach((p, i) => {
+          const x = i * (width / (points.length - 1));
+          const y = p * 2.15;
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        ctx.strokeStyle = "#b8f13d";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      function drawTrade(range = "1D") {
+        const canvas = document.getElementById("tradeChart");
+        const { ctx, width, height } = setupCanvas(canvas);
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = "rgba(220,240,223,.07)";
+        for (let y = 20; y < height; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+        for (let x = 20; x < width; x += width / 8) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+        const seed = { "1D": 0, "1W": 2, "1M": 5, "1Y": 8 }[range];
+        const points = Array.from({length: 42}, (_, i) => height * (.62 + Math.sin(i * .34 + seed) * .09 + i * -.006 + Math.cos(i * .8) * .035));
+        ctx.beginPath();
+        points.forEach((y, i) => {
+          const x = i * width / (points.length - 1);
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        const gradient = ctx.createLinearGradient(0, 0, 0, height);
+        gradient.addColorStop(0, "rgba(184,241,61,.28)");
+        gradient.addColorStop(1, "rgba(184,241,61,0)");
+        ctx.strokeStyle = "#b8f13d";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.fillStyle = gradient;
+        ctx.fill();
+      }
+
+      document.querySelectorAll(".terminal-tab").forEach(tab => tab.addEventListener("click", () => {
+        document.querySelectorAll(".terminal-tab").forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+        drawTrade(tab.dataset.range);
+      }));
+
+      document.querySelectorAll(".market-tab").forEach(tab => tab.addEventListener("click", () => {
+        document.querySelectorAll(".market-tab").forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+        const pair = tab.dataset.market;
+        document.querySelector(".terminal-head .pair").innerHTML = `<span class="asset-icon">${tab.dataset.kind === "crypto" ? "₿" : "↗"}</span> ${pair}`;
+        document.querySelector(".terminal-foot strong").textContent = tab.dataset.price;
+      }));
+
+      function drawNetwork() {
+        const canvas = document.getElementById("networkCanvas");
+        const { ctx, width, height } = setupCanvas(canvas);
+        ctx.clearRect(0, 0, width, height);
+        ctx.translate(width * .48, height * .52);
+        ctx.strokeStyle = "rgba(184,241,61,.14)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 15; i++) {
+          ctx.beginPath();
+          ctx.arc(0, 0, 55 + i * 22, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.rotate(-.18);
+        for (let i = 0; i < 12; i++) {
+          ctx.beginPath();
+          ctx.moveTo(-width * .34, 0);
+          ctx.bezierCurveTo(-width * .12, -130 + i * 18, width * .18, 100 - i * 15, width * .32, -20 + i * 8);
+          ctx.stroke();
+        }
+      }
+
+      const countries = [
+        ["Afghanistan","AF","+93"],["Albania","AL","+355"],["Algeria","DZ","+213"],["Andorra","AD","+376"],["Angola","AO","+244"],["Antigua and Barbuda","AG","+1268"],["Argentina","AR","+54"],["Armenia","AM","+374"],["Australia","AU","+61"],["Austria","AT","+43"],["Azerbaijan","AZ","+994"],
+        ["Bahamas","BS","+1242"],["Bahrain","BH","+973"],["Bangladesh","BD","+880"],["Barbados","BB","+1246"],["Belarus","BY","+375"],["Belgium","BE","+32"],["Belize","BZ","+501"],["Benin","BJ","+229"],["Bhutan","BT","+975"],["Bolivia","BO","+591"],["Bosnia and Herzegovina","BA","+387"],["Botswana","BW","+267"],["Brazil","BR","+55"],["Brunei","BN","+673"],["Bulgaria","BG","+359"],["Burkina Faso","BF","+226"],["Burundi","BI","+257"],
+        ["Cambodia","KH","+855"],["Cameroon","CM","+237"],["Canada","CA","+1"],["Cape Verde","CV","+238"],["Central African Republic","CF","+236"],["Chad","TD","+235"],["Chile","CL","+56"],["China","CN","+86"],["Colombia","CO","+57"],["Comoros","KM","+269"],["Congo","CG","+242"],["Costa Rica","CR","+506"],["Croatia","HR","+385"],["Cuba","CU","+53"],["Cyprus","CY","+357"],["Czechia","CZ","+420"],
+        ["Democratic Republic of the Congo","CD","+243"],["Denmark","DK","+45"],["Djibouti","DJ","+253"],["Dominica","DM","+1767"],["Dominican Republic","DO","+1809"],
+        ["Ecuador","EC","+593"],["Egypt","EG","+20"],["El Salvador","SV","+503"],["Equatorial Guinea","GQ","+240"],["Eritrea","ER","+291"],["Estonia","EE","+372"],["Eswatini","SZ","+268"],["Ethiopia","ET","+251"],
+        ["Fiji","FJ","+679"],["Finland","FI","+358"],["France","FR","+33"],
+        ["Gabon","GA","+241"],["Gambia","GM","+220"],["Georgia","GE","+995"],["Germany","DE","+49"],["Ghana","GH","+233"],["Greece","GR","+30"],["Grenada","GD","+1473"],["Guatemala","GT","+502"],["Guinea","GN","+224"],["Guinea-Bissau","GW","+245"],["Guyana","GY","+592"],
+        ["Haiti","HT","+509"],["Honduras","HN","+504"],["Hungary","HU","+36"],
+        ["Iceland","IS","+354"],["India","IN","+91"],["Indonesia","ID","+62"],["Iran","IR","+98"],["Iraq","IQ","+964"],["Ireland","IE","+353"],["Israel","IL","+972"],["Italy","IT","+39"],["Ivory Coast","CI","+225"],
+        ["Jamaica","JM","+1876"],["Japan","JP","+81"],["Jordan","JO","+962"],
+        ["Kazakhstan","KZ","+7"],["Kenya","KE","+254"],["Kiribati","KI","+686"],["Kosovo","XK","+383"],["Kuwait","KW","+965"],["Kyrgyzstan","KG","+996"],
+        ["Laos","LA","+856"],["Latvia","LV","+371"],["Lebanon","LB","+961"],["Lesotho","LS","+266"],["Liberia","LR","+231"],["Libya","LY","+218"],["Liechtenstein","LI","+423"],["Lithuania","LT","+370"],["Luxembourg","LU","+352"],
+        ["Madagascar","MG","+261"],["Malawi","MW","+265"],["Malaysia","MY","+60"],["Maldives","MV","+960"],["Mali","ML","+223"],["Malta","MT","+356"],["Marshall Islands","MH","+692"],["Mauritania","MR","+222"],["Mauritius","MU","+230"],["Mexico","MX","+52"],["Micronesia","FM","+691"],["Moldova","MD","+373"],["Monaco","MC","+377"],["Mongolia","MN","+976"],["Montenegro","ME","+382"],["Morocco","MA","+212"],["Mozambique","MZ","+258"],["Myanmar","MM","+95"],
+        ["Namibia","NA","+264"],["Nauru","NR","+674"],["Nepal","NP","+977"],["Netherlands","NL","+31"],["New Zealand","NZ","+64"],["Nicaragua","NI","+505"],["Niger","NE","+227"],["Nigeria","NG","+234"],["North Korea","KP","+850"],["North Macedonia","MK","+389"],["Norway","NO","+47"],
+        ["Oman","OM","+968"],
+        ["Pakistan","PK","+92"],["Palau","PW","+680"],["Palestine","PS","+970"],["Panama","PA","+507"],["Papua New Guinea","PG","+675"],["Paraguay","PY","+595"],["Peru","PE","+51"],["Philippines","PH","+63"],["Poland","PL","+48"],["Portugal","PT","+351"],
+        ["Qatar","QA","+974"],
+        ["Romania","RO","+40"],["Russia","RU","+7"],["Rwanda","RW","+250"],
+        ["Saint Kitts and Nevis","KN","+1869"],["Saint Lucia","LC","+1758"],["Saint Vincent and the Grenadines","VC","+1784"],["Samoa","WS","+685"],["San Marino","SM","+378"],["Sao Tome and Principe","ST","+239"],["Saudi Arabia","SA","+966"],["Senegal","SN","+221"],["Serbia","RS","+381"],["Seychelles","SC","+248"],["Sierra Leone","SL","+232"],["Singapore","SG","+65"],["Slovakia","SK","+421"],["Slovenia","SI","+386"],["Solomon Islands","SB","+677"],["Somalia","SO","+252"],["South Africa","ZA","+27"],["South Korea","KR","+82"],["South Sudan","SS","+211"],["Spain","ES","+34"],["Sri Lanka","LK","+94"],["Sudan","SD","+249"],["Suriname","SR","+597"],["Sweden","SE","+46"],["Switzerland","CH","+41"],["Syria","SY","+963"],
+        ["Taiwan","TW","+886"],["Tajikistan","TJ","+992"],["Tanzania","TZ","+255"],["Thailand","TH","+66"],["Timor-Leste","TL","+670"],["Togo","TG","+228"],["Tonga","TO","+676"],["Trinidad and Tobago","TT","+1868"],["Tunisia","TN","+216"],["Turkey","TR","+90"],["Turkmenistan","TM","+993"],["Tuvalu","TV","+688"],
+        ["Uganda","UG","+256"],["Ukraine","UA","+380"],["United Arab Emirates","AE","+971"],["United Kingdom","GB","+44"],["United States","US","+1"],["Uruguay","UY","+598"],["Uzbekistan","UZ","+998"],
+        ["Vanuatu","VU","+678"],["Vatican City","VA","+379"],["Venezuela","VE","+58"],["Vietnam","VN","+84"],
+        ["Yemen","YE","+967"],
+        ["Zambia","ZM","+260"],["Zimbabwe","ZW","+263"]
+      ];
+      const countryCode = document.getElementById("countryCode");
+      countries.forEach(([name, code, dial]) => {
+        const option = document.createElement("option");
+        option.value = dial;
+        option.textContent = `${code} ${dial}`;
+        option.title = name;
+        countryCode.appendChild(option);
+      });
+      countryCode.value = "+1";
+      let activeAuthMode = "email";
+      let pendingPhone = "";
+      let pendingEmail = "";
+      document.querySelectorAll("[data-auth]").forEach(button => button.addEventListener("click", event => {
+        document.querySelectorAll("[data-auth]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        activeAuthMode = button.dataset.auth;
+        document.getElementById("emailFields").style.display = activeAuthMode === "email" ? "grid" : "none";
+        document.getElementById("phoneFields").classList.toggle("active", activeAuthMode === "phone");
+        event.currentTarget.form.elements.email.required = activeAuthMode === "email";
+        event.currentTarget.form.elements.password.required = activeAuthMode === "email";
+        document.getElementById("phoneNumber").required = activeAuthMode === "phone";
+        document.getElementById("otpRow").classList.remove("active");
+        document.getElementById("authSubmit").textContent = activeAuthMode === "phone" ? "Send verification code" : "Continue";
+        modalCopy.textContent = activeAuthMode === "phone"
+          ? "We will send a secure verification code to your phone."
+          : "Create a secure account to explore CRYPTOSAFE.";
+      }));
+
+      document.getElementById("accountForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = document.getElementById("authSubmit");
+        if (activeAuthMode === "phone") {
+          const phone = document.getElementById("phoneNumber").value.replace(/\D/g, "");
+          const otpRow = document.getElementById("otpRow");
+          if (!phone) {
+            document.getElementById("phoneNumber").focus();
+            return;
+          }
+          if (!otpRow.classList.contains("active")) {
+            const dialCode = document.getElementById("countryCode").value;
+            pendingPhone = dialCode + phone;
+            button.disabled = true;
+            const request = await fetch("/api/auth/otp/request", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ identifier: pendingPhone, channel: "sms" })
+            });
+            const result = await request.json();
+            button.disabled = false;
+            if (!request.ok) {
+              modalCopy.textContent = result.error || "SMS verification unavailable.";
+              return;
+            }
+            otpRow.classList.add("active");
+            modalCopy.textContent = "Enter the verification code sent by SMS.";
+            button.textContent = "Verify code";
+            document.getElementById("otpCode").focus();
+            return;
+          }
+          const verification = await fetch("/api/auth/otp/verify", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ identifier: pendingPhone, channel: "sms", code: document.getElementById("otpCode").value })
+          });
+          const verified = await verification.json();
+          if (!verification.ok) {
+            modalCopy.textContent = verified.error || "Invalid verification code.";
+            return;
+          }
+          const account = { name: pendingPhone, phone: pendingPhone, provider: "Phone", updatedAt: new Date().toISOString() };
+          button.textContent = "Phone verified ✓";
+          const signInButton = document.querySelector("[data-modal='login']");
+          if (signInButton) signInButton.textContent = pendingPhone;
+          setTimeout(() => modal.classList.remove("open"), 900);
+        } else {
+          const email = event.currentTarget.elements.email.value.trim();
+          const otpRow = document.getElementById("otpRow");
+          if (!otpRow.classList.contains("active")) {
+            pendingEmail = email;
+            button.disabled = true;
+            const request = await fetch("/api/auth/otp/request", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ identifier: pendingEmail, channel: "email" })
+            });
+            const result = await request.json();
+            button.disabled = false;
+            if (!request.ok) {
+              modalCopy.textContent = result.error || "Email verification unavailable.";
+              return;
+            }
+            otpRow.classList.add("active");
+            modalCopy.textContent = "Enter the verification code sent by email.";
+            button.textContent = "Verify CRYPTO BANK OTP";
+            document.getElementById("otpCode").focus();
+            return;
+          }
+          const verification = await fetch("/api/auth/otp/verify", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ identifier: pendingEmail, channel: "email", code: document.getElementById("otpCode").value })
+          });
+          const verified = await verification.json();
+          if (!verification.ok) {
+            modalCopy.textContent = verified.error || "Invalid CRYPTO BANK OTP.";
+            return;
+          }
+          const account = { name: email.split("@")[0], email, provider: "Email", updatedAt: new Date().toISOString() };
+          localStorage.setItem("cryptosafe.account", JSON.stringify(account));
+          button.textContent = "Account synced ✓";
+          const signInButton = document.querySelector("[data-modal='login']");
+          if (signInButton) signInButton.textContent = account.name;
+          setTimeout(() => modal.classList.remove("open"), 900);
+        }
+      });
+
+      document.querySelectorAll("[data-provider]").forEach(button => button.addEventListener("click", () => {
+        const provider = button.dataset.provider;
+        modalTitle.textContent = `${provider} sign-in`;
+        modalCopy.textContent = `${provider} OAuth is not enabled until the production provider credentials are configured.`;
+      }));
+
+      fetch("/api/account/me")
+        .then(response => response.ok ? response.json() : null)
+        .then(account => {
+          if (!account) return;
+          document.getElementById("dashWelcome").textContent = account.name || account.identifier;
+          const signInButton = document.querySelector("[data-modal='login']");
+          if (signInButton) signInButton.textContent = account.name || "Account";
+        })
+        .catch(() => {});
+      const savedAccount = JSON.parse(localStorage.getItem("cryptosafe.account") || "null");
+      if (savedAccount) {
+        const signInButton = document.querySelector("[data-modal='login']");
+        if (signInButton) signInButton.textContent = savedAccount.name;
+      }
+
+      const ethereumAddress = "0xA2866FE43E018b820C54c86E899927898FFA53bb2";
+      const deposits = {
+        BTC: { name: "Bitcoin address", address: "bc1qdnf9z02k3xvk5e820pwsseextls73dsyya240", warning: "Only send Bitcoin assets to this address. Sending another asset may result in permanent loss." },
+        ETH: { name: "Ethereum address", address: ethereumAddress, warning: "Only send Ethereum network assets to this address. Sending another asset may result in permanent loss." },
+        SOL: { name: "Solana address", address: "HEe3VyVo6GmSn134rC9vVWUiYYys88vwXfsh9GzdVJu", warning: "Only send Solana assets to this address. Sending another asset may result in permanent loss." },
+        BNB: { name: "BNB Smart Chain address", address: ethereumAddress, warning: "Only send BNB Smart Chain assets to this address. Sending another asset may result in permanent loss." },
+        ARB: { name: "Arbitrum address", address: ethereumAddress, warning: "Only send Arbitrum assets to this address. Sending another asset may result in permanent loss." },
+        TRX: { name: "TRON address", address: "TEb99DWsgvnDAV5JK4U29Q3VuV85xfyb7YX", warning: "Only send TRON assets to this address. Sending another asset may result in permanent loss." },
+        XRP: { name: "XRP Ledger address", address: "rDLcm7nh58gvMo24VTsLog47T8Rhk6CgYk", warning: "Only send XRP Ledger assets to this address. Sending another asset may result in permanent loss." },
+        ZEC: { name: "Zcash address", address: "t1TaD6YwpFjDSkxntCVGjb2m4j3GNyKD3oc", warning: "Only send Zcash assets to this address. Sending another asset may result in permanent loss." },
+        HYPE: { name: "HyperEVM address", address: ethereumAddress, warning: "Only send HyperEVM assets to this address. Sending another asset may result in permanent loss." }
+      };
+
+      const depositModal = document.getElementById("depositModal");
+      document.querySelectorAll("[data-deposit]").forEach(button => button.addEventListener("click", event => {
+        event.preventDefault();
+        depositModal.classList.add("open");
+      }));
+      document.getElementById("closeDeposit").addEventListener("click", () => depositModal.classList.remove("open"));
+      depositModal.addEventListener("click", event => { if (event.target === depositModal) depositModal.classList.remove("open"); });
+      document.querySelectorAll(".network-btn").forEach(button => button.addEventListener("click", () => {
+        document.querySelectorAll(".network-btn").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const deposit = deposits[button.dataset.network];
+        document.getElementById("depositNetworkName").textContent = deposit.name;
+        document.getElementById("depositAddress").textContent = deposit.address;
+        document.getElementById("depositWarning").textContent = deposit.warning;
+      }));
+      document.getElementById("copyAddress").addEventListener("click", async event => {
+        const address = document.getElementById("depositAddress").textContent;
+        try {
+          await navigator.clipboard.writeText(address);
+          event.currentTarget.textContent = "✓";
+          setTimeout(() => event.currentTarget.textContent = "⧉", 1200);
+        } catch {
+          const range = document.createRange();
+          range.selectNode(document.getElementById("depositAddress"));
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+        }
+      });
+
+      let marketRates = {
+        bitcoin: 97420,
+        ethereum: 3642,
+        solana: 228.17,
+        "usd-coin": 1
+      };
+      let cryptoMarketData = {};
+
+      async function refreshMarketRates() {
+        try {
+          const response = await fetch("/api/market/crypto");
+          if (!response.ok) throw new Error("Market rate request failed");
+          const data = await response.json();
+          cryptoMarketData = data;
+          ["bitcoin", "ethereum", "solana", "usd-coin"].forEach(id => {
+            if (data[id]) marketRates[id] = data[id].usd;
+          });
+          document.getElementById("btcPrice").textContent = "$" + marketRates.bitcoin.toLocaleString(undefined, { maximumFractionDigits: 2 });
+          document.getElementById("ethPrice").textContent = "$" + marketRates.ethereum.toLocaleString(undefined, { maximumFractionDigits: 2 });
+          document.getElementById("solPrice").textContent = "$" + marketRates.solana.toLocaleString(undefined, { maximumFractionDigits: 2 });
+          ["btc", "eth", "sol"].forEach((key, index) => {
+            const id = ["bitcoin", "ethereum", "solana"][index];
+            const change = data[id]?.usd_24h_change;
+            if (typeof change === "number") {
+              const element = document.getElementById(`${key}Change`);
+              element.textContent = `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`;
+              element.style.color = change >= 0 ? "var(--lime)" : "#ff9b87";
+            }
+          });
+          document.getElementById("rateStatus").textContent = `Live CoinGecko reference rates · refreshed ${new Date().toLocaleTimeString()}`;
+          updateConversion();
+        } catch {
+          document.getElementById("rateStatus").textContent = "Reference rates offline · using last available market snapshot";
+        }
+      }
+
+      function updateConversion() {
+        const crypto = document.getElementById("convertCrypto").value;
+        const amount = Number(document.getElementById("convertAmount").value || 0);
+        const currency = document.getElementById("convertCurrency").value;
+        const liveRate = cryptoMarketData[crypto]?.[currency];
+        const converted = liveRate ? amount * liveRate : amount * (marketRates[crypto] || 0);
+        const display = new Intl.NumberFormat(undefined, {
+          style: "currency",
+          currency: currency.toUpperCase(),
+          maximumFractionDigits: currency === "jpy" ? 0 : 2
+        });
+        document.getElementById("conversionResult").textContent = converted ? display.format(converted) : "Unavailable";
+      }
+
+      ["convertCrypto", "convertAmount", "convertCurrency"].forEach(id => document.getElementById(id).addEventListener("input", updateConversion));
+      refreshMarketRates();
+      setInterval(refreshMarketRates, 60000);
+
+      try {
+        const binance = new WebSocket("wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker");
+        binance.onmessage = event => {
+          const message = JSON.parse(event.data);
+          const ticker = message.data;
+          if (!ticker) return;
+          if (ticker.s === "BTCUSDT") document.getElementById("btcPrice").textContent = "$" + Number(ticker.c).toLocaleString(undefined, { maximumFractionDigits: 2 });
+          if (ticker.s === "ETHUSDT") document.getElementById("ethPrice").textContent = "$" + Number(ticker.c).toLocaleString(undefined, { maximumFractionDigits: 2 });
+          if (ticker.s === "SOLUSDT") document.getElementById("solPrice").textContent = "$" + Number(ticker.c).toLocaleString(undefined, { maximumFractionDigits: 2 });
+          document.getElementById("rateStatus").textContent = `Binance live feed · updated ${new Date().toLocaleTimeString()}`;
+        };
+      } catch {}
+
+      document.querySelectorAll(".bot-toggle").forEach((toggle, index) => {
+        const key = `cryptosafe.bot.${index}`;
+        if (localStorage.getItem(key) === "off") toggle.classList.remove("active");
+        toggle.addEventListener("click", () => {
+          toggle.classList.toggle("active");
+          localStorage.setItem(key, toggle.classList.contains("active") ? "on" : "off");
+        });
+      });
+
+      document.querySelectorAll(".dash-tab").forEach(tab => tab.addEventListener("click", () => {
+        document.querySelectorAll(".dash-tab").forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("dashWelcome").textContent = tab.textContent.trim();
+      }));
+
+      const bankModal = document.getElementById("bankModal");
+      document.querySelectorAll("[data-bank]").forEach(button => button.addEventListener("click", event => {
+        event.preventDefault();
+        bankModal.classList.add("open");
+      }));
+      document.querySelectorAll(".bank-action").forEach(button => button.addEventListener("click", () => {
+        document.querySelectorAll(".bank-action").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById("bankDepositView").style.display = button.dataset.bankAction === "deposit" ? "block" : "none";
+        document.getElementById("bankSellView").style.display = button.dataset.bankAction === "sell" ? "block" : "none";
+        document.getElementById("bankSwapView").style.display = button.dataset.bankAction === "swap" ? "block" : "none";
+        document.getElementById("bankWithdrawView").style.display = button.dataset.bankAction === "withdraw" ? "block" : "none";
+        if (button.dataset.bankAction === "withdraw") loadWithdrawalRequests();
+      }));
+      document.getElementById("closeBank").addEventListener("click", () => bankModal.classList.remove("open"));
+      bankModal.addEventListener("click", event => { if (event.target === bankModal) bankModal.classList.remove("open"); });
+
+      function updateSwapEstimate() {
+        const from = document.getElementById("swapFrom").value;
+        const to = document.getElementById("swapTo").value;
+        const amount = Number(document.getElementById("swapAmount").value || 0);
+        const ids = { BTC: "bitcoin", ETH: "ethereum", SOL: "solana", USDC: "usd-coin" };
+        const usdValue = amount * (marketRates[ids[from]] || 0);
+        const estimate = marketRates[ids[to]] ? usdValue / marketRates[ids[to]] : 0;
+        document.getElementById("swapEstimate").value = estimate.toFixed(6);
+      }
+      ["swapFrom", "swapTo", "swapAmount"].forEach(id => document.getElementById(id).addEventListener("input", updateSwapEstimate));
+      document.getElementById("swapArrow").addEventListener("click", () => {
+        const from = document.getElementById("swapFrom");
+        const to = document.getElementById("swapTo");
+        const fromValue = from.value;
+        const toValue = to.value;
+        if (Array.from(from.options).some(option => option.value === toValue)) from.value = toValue;
+        if (Array.from(to.options).some(option => option.value === fromValue)) to.value = fromValue;
+        updateSwapEstimate();
+      });
+      document.getElementById("sellConfirm").addEventListener("click", async () => {
+        const button = document.getElementById("sellConfirm");
+        button.disabled = true;
+        try {
+          const response = await fetch("/api/trading/sell", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ assetId: document.getElementById("sellAsset").value, amount: document.getElementById("sellAmount").value }) });
+          const result = await response.json();
+          button.textContent = result.error || "Sale unavailable";
+        } catch {
+          button.textContent = "Sale provider unavailable";
+        } finally {
+          button.disabled = false;
+        }
+      });
+      document.getElementById("swapConfirm").addEventListener("click", async () => {
+        const button = document.getElementById("swapConfirm");
+        button.disabled = true;
+        try {
+          const response = await fetch("/api/trading/swap", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ fromAsset: document.getElementById("swapFrom").value, toAsset: document.getElementById("swapTo").value, amount: document.getElementById("swapAmount").value }) });
+          const result = await response.json();
+          button.textContent = result.error || "Exchange unavailable";
+        } catch {
+          button.textContent = "Exchange provider unavailable";
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      document.getElementById("withdrawOtp").addEventListener("click", async () => {
+        const status = document.getElementById("withdrawStatus");
+        try {
+          const response = await fetch("/api/withdrawals/otp", { method: "POST" });
+          const result = await response.json();
+          status.textContent = response.ok ? "Verification code sent." : result.error;
+        } catch {
+          status.textContent = "Could not request verification code.";
+        }
+      });
+      document.getElementById("withdrawSubmit").addEventListener("click", async () => {
+        const status = document.getElementById("withdrawStatus");
+        const submit = document.getElementById("withdrawSubmit");
+        submit.disabled = true;
+        try {
+          const response = await fetch("/api/withdrawals", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              assetId: document.getElementById("withdrawAsset").value,
+              amount: document.getElementById("withdrawAmount").value,
+              destination: document.getElementById("withdrawDestination").value,
+              code: document.getElementById("withdrawCode").value
+            })
+          });
+          const result = await response.json();
+          status.textContent = response.ok
+            ? `Request ${result.id}: Pending team approval (usual review window 1–5 minutes). Notification: ${result.notification}. No funds have been transferred.`
+            : result.error;
+          if (response.ok) loadWithdrawalRequests();
+        } catch {
+          status.textContent = "Withdrawal service unavailable.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
+
+      async function loadWithdrawalRequests() {
+        const container = document.getElementById("withdrawalRequests");
+        try {
+          const response = await fetch("/api/withdrawals");
+          const result = await response.json();
+          if (!response.ok) {
+            container.textContent = response.status === 401 ? "Sign in to view withdrawal requests." : result.error;
+            return;
+          }
+          container.replaceChildren();
+          result.requests.forEach(request => {
+            const item = document.createElement("div");
+            item.className = "withdrawal-item";
+            const status = request.status === "pending"
+              ? "Pending team approval · usual review window 1–5 minutes"
+              : request.status === "approved_for_manual_processing"
+                ? "Approved for manual processing · no transfer sent by the app"
+                : request.status;
+            item.textContent = `${request.assetId} ${request.amount} · ${status} · ${request.id}`;
+            container.appendChild(item);
+          });
+        } catch {
+          container.textContent = "Could not load withdrawal request status.";
+        }
+      }
+
+      setInterval(() => {
+        if (bankModal.classList.contains("open") && document.getElementById("bankWithdrawView").style.display !== "none") {
+          loadWithdrawalRequests();
+        }
+      }, 15000);
+
+      const aiPanel = document.getElementById("aiPanel");
+      document.getElementById("aiLauncher").addEventListener("click", () => aiPanel.classList.toggle("open"));
+      document.getElementById("aiClose").addEventListener("click", () => aiPanel.classList.remove("open"));
+      document.getElementById("aiForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = document.getElementById("aiQuestion");
+        const question = input.value.trim();
+        if (!question) return;
+        const messages = document.getElementById("aiMessages");
+        const userMessage = document.createElement("div");
+        userMessage.className = "ai-message user";
+        userMessage.textContent = question;
+        messages.appendChild(userMessage);
+        input.value = "";
+        const answer = document.createElement("div");
+        answer.className = "ai-message bot";
+        const lower = question.toLowerCase();
+        if (lower.includes("deposit")) answer.textContent = "Open Wallet, choose Deposit, select the exact asset network, and copy the matching deposit address.";
+        else if (lower.includes("swap") || lower.includes("exchange")) answer.textContent = "The exchange tool supports asset-to-asset review. Final swaps require configured liquidity and custody services.";
+        else if (lower.includes("sell")) answer.textContent = "Use Wallet → Sell, select the asset and amount, then review the sale before execution.";
+        else if (lower.includes("bot")) answer.textContent = "Bots can be configured by market, position size, stop loss, take profit, and risk limit. Live execution requires custody credentials.";
+        else if (lower.includes("otp") || lower.includes("verify")) answer.textContent = "OTP codes are delivered through Twilio Verify when provider credentials are configured.";
+        else answer.textContent = "I can help with wallet deposits, crypto sales, swaps, trading bots, markets, and account security.";
+        window.setTimeout(() => {
+          messages.appendChild(answer);
+          messages.scrollTop = messages.scrollHeight;
+        }, 350);
+      });
+
+      function resize() { drawPortfolio(); drawTrade(); drawNetwork(); }
+      window.addEventListener("resize", resize);
+      window.addEventListener("load", resize);
+      resize();
+    </script>
   </body>
 </html>

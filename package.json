@@ -1,0 +1,13 @@
+{
+  "name": "cryptosafe-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "admin": "node admin.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
