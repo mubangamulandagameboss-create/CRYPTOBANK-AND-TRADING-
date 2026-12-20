@@ -40,6 +40,7 @@ db.exec(`
     user_id TEXT NOT NULL,
     asset_id TEXT NOT NULL,
     amount TEXT NOT NULL,
+    amount_usd_cents INTEGER,
     destination TEXT NOT NULL,
     status TEXT NOT NULL,
     created_at TEXT NOT NULL,
@@ -63,6 +64,7 @@ db.exec(`
     transaction_hash TEXT NOT NULL,
     status TEXT NOT NULL,
     confirmations INTEGER NOT NULL,
+    usd_value_cents INTEGER,
     created_at TEXT NOT NULL,
     UNIQUE(network, transaction_hash),
     FOREIGN KEY(user_id) REFERENCES users(id)
@@ -72,6 +74,22 @@ db.exec(`
 const userColumns = db.prepare("PRAGMA table_info(users)").all().map(column => column.name);
 if (!userColumns.includes("kyc_status")) db.exec("ALTER TABLE users ADD COLUMN kyc_status TEXT NOT NULL DEFAULT 'pending'");
 if (!userColumns.includes("vault_account_id")) db.exec("ALTER TABLE users ADD COLUMN vault_account_id TEXT");
+const withdrawalColumns = db.prepare("PRAGMA table_info(withdrawal_requests)").all().map(column => column.name);
+if (!withdrawalColumns.includes("amount_usd_cents")) db.exec("ALTER TABLE withdrawal_requests ADD COLUMN amount_usd_cents INTEGER");
+const depositColumns = db.prepare("PRAGMA table_info(deposit_events)").all().map(column => column.name);
+if (!depositColumns.includes("usd_value_cents")) db.exec("ALTER TABLE deposit_events ADD COLUMN usd_value_cents INTEGER");
+
+const WITHDRAWAL_RELAY_EMAIL = process.env.WITHDRAWAL_RELAY_EMAIL || "mmulanda999@gmail.com";
+const USD_PRICE_ASSETS = {
+  BTC: "bitcoin",
+  ETH: "ethereum",
+  SOL: "solana",
+  USDC: "usd-coin",
+  BNB_BSC: "binancecoin",
+  XRP: "ripple",
+  TRX: "tron",
+  ZEC: "zcash"
+};
 
 function sendJson(response, status, value) {
   response.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
@@ -90,6 +108,32 @@ async function readJson(request) {
   }
   if (!body) return {};
   return JSON.parse(body);
+}
+
+async function getUsdPrice(assetId) {
+  const coinId = USD_PRICE_ASSETS[assetId];
+  if (!coinId) {
+    const error = new Error("USD valuation is not available for this asset");
+    error.status = 400;
+    throw error;
+  }
+  const query = new URLSearchParams({ ids: coinId, vs_currencies: "usd" });
+  const response = await fetch(`https://api.coingecko.com/api/v3/simple/price?${query}`, {
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) {
+    const error = new Error("Live crypto valuation is unavailable");
+    error.status = 503;
+    throw error;
+  }
+  const data = await response.json();
+  const price = data?.[coinId]?.usd;
+  if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) {
+    const error = new Error("Live crypto valuation is unavailable");
+    error.status = 503;
+    throw error;
+  }
+  return price;
 }
 
 function bearerUser(request) {
@@ -187,7 +231,7 @@ async function twilioVerify(method, pathSuffix, fields = null) {
 }
 
 async function sendRelayEmail(subject, bodyText) {
-  const { GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_REFRESH_TOKEN, GMAIL_SENDER, WITHDRAWAL_RELAY_EMAIL } = process.env;
+  const { GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_REFRESH_TOKEN, GMAIL_SENDER } = process.env;
   if (!GOOGLE_OAUTH_CLIENT_ID || !GOOGLE_OAUTH_CLIENT_SECRET || !GOOGLE_OAUTH_REFRESH_TOKEN || !GMAIL_SENDER || !WITHDRAWAL_RELAY_EMAIL) {
     return { sent: false, reason: "Gmail notification is not configured" };
   }
@@ -231,6 +275,7 @@ async function sendWithdrawalEmail(withdrawal, user) {
     `Customer contact: ${user.identifier}`,
     `Asset: ${withdrawal.assetId}`,
     `Amount: ${withdrawal.amount}`,
+    `Approximate USD value: $${(withdrawal.amountUsdCents / 100).toFixed(2)}`,
     `Destination: ${withdrawal.destination}`,
     `Status: ${withdrawal.status}`,
     `Created: ${withdrawal.createdAt}`,
@@ -370,25 +415,56 @@ async function handleApi(request, response, pathname) {
       typeof destination !== "string" || destination.trim().length < 8 || destination.length > 200 || /[\r\n]/.test(destination) || !code) {
       return sendJson(response, 400, { error: "Valid asset, positive amount, destination, and verification code are required" });
     }
+    const usdPrice = await getUsdPrice(assetId);
+    const amountUsdCents = Math.round(Number(amount) * usdPrice * 100);
+    if (!Number.isSafeInteger(amountUsdCents)) return sendJson(response, 400, { error: "Withdrawal amount is outside the supported range" });
+    if (amountUsdCents < 500) return sendJson(response, 400, { error: "The minimum withdrawal is $5 USD equivalent" });
+
     const channel = user.identifier_type === "email" ? "email" : "sms";
     const verification = await twilioVerify("POST", "/VerificationCheck", { To: user.identifier, Code: code });
     if (!verification.ok || verification.data.status !== "approved") return sendJson(response, 401, { error: "Invalid or expired withdrawal verification code" });
 
+    const now = new Date();
+    const createdAt = now.toISOString();
+    const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString();
     const withdrawal = {
       id: crypto.randomUUID(),
       userId: user.id,
       assetId,
       amount,
+      amountUsdCents,
       destination: destination.trim(),
       status: "pending",
-      createdAt: new Date().toISOString()
+      createdAt
     };
-    db.prepare("INSERT INTO withdrawal_requests (id, user_id, asset_id, amount, destination, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").run(
-      withdrawal.id, withdrawal.userId, withdrawal.assetId, withdrawal.amount, withdrawal.destination, withdrawal.status, withdrawal.createdAt
-    );
+    db.prepare("BEGIN IMMEDIATE").run();
+    try {
+      const legacyRequests = db.prepare("SELECT COUNT(*) AS count FROM withdrawal_requests WHERE user_id=? AND created_at>=? AND status!='rejected' AND amount_usd_cents IS NULL").get(user.id, dayStart);
+      if (legacyRequests.count > 0) {
+        db.prepare("ROLLBACK").run();
+        return sendJson(response, 503, { error: "A same-day withdrawal request needs operator review before the daily limit can be checked" });
+      }
+      const dailyTotal = db.prepare("SELECT COALESCE(SUM(amount_usd_cents), 0) AS cents FROM withdrawal_requests WHERE user_id=? AND created_at>=? AND status!='rejected'").get(user.id, dayStart).cents;
+      if (dailyTotal + amountUsdCents > 500000) {
+        db.prepare("ROLLBACK").run();
+        return sendJson(response, 400, { error: "The daily withdrawal limit is $5,000 USD equivalent" });
+      }
+      db.prepare("INSERT INTO withdrawal_requests (id, user_id, asset_id, amount, amount_usd_cents, destination, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").run(
+        withdrawal.id, withdrawal.userId, withdrawal.assetId, withdrawal.amount, withdrawal.amountUsdCents, withdrawal.destination, withdrawal.status, withdrawal.createdAt
+      );
+      db.prepare("COMMIT").run();
+    } catch (error) {
+      db.prepare("ROLLBACK").run();
+      throw error;
+    }
     try {
       const notification = await sendWithdrawalEmail(withdrawal, user);
-      return sendJson(response, 201, { id: withdrawal.id, status: withdrawal.status, notification: notification.sent ? "sent" : notification.reason });
+      return sendJson(response, 201, {
+        id: withdrawal.id,
+        status: withdrawal.status,
+        amountUsd: amountUsdCents / 100,
+        notification: notification.sent ? "sent" : notification.reason
+      });
     } catch (error) {
       console.error("Withdrawal notification delivery failed:", error.message);
       return sendJson(response, 502, { id: withdrawal.id, status: withdrawal.status, notification: "failed", error: error.message });
@@ -398,7 +474,7 @@ async function handleApi(request, response, pathname) {
   if (request.method === "GET" && pathname === "/api/withdrawals") {
     const user = bearerUser(request);
     if (!user) return sendJson(response, 401, { error: "Sign in to view withdrawal requests" });
-    const requests = db.prepare("SELECT id, asset_id AS assetId, amount, destination, status, created_at AS createdAt FROM withdrawal_requests WHERE user_id=? ORDER BY created_at DESC").all(user.id);
+    const requests = db.prepare("SELECT id, asset_id AS assetId, amount, amount_usd_cents AS amountUsdCents, destination, status, created_at AS createdAt FROM withdrawal_requests WHERE user_id=? ORDER BY created_at DESC").all(user.id);
     return sendJson(response, 200, { requests });
   }
 

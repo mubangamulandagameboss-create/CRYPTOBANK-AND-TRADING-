@@ -1,6 +1,6 @@
 # Crypto Safe United Kingdom
 
-Crypto banking and trading platform, with persistent OTP-authenticated users, secured server sessions, market-rate endpoints and a Fireblocks API adapter foundation.
+Crypto banking application with OTP-authenticated users, secured server sessions, crypto deposit instructions and manually reviewed withdrawal requests.
 
 Run the Node.js server with `npm start` to serve both the application and its API. Opening `index.html` directly or using a static-only host will not provide the app's account and wallet APIs.
 
@@ -22,14 +22,14 @@ Open `http://localhost:4173`. Copy `.env.example` to `.env` and set credentials 
 ## Production providers
 
 - OTP: Twilio Verify (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`)
-- Withdrawal request notifications: Gmail API OAuth (`GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`, `GMAIL_SENDER`, `WITHDRAWAL_RELAY_EMAIL`)
+- Withdrawal request notifications: Gmail API OAuth (`GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`, `GMAIL_SENDER`); requests default to `mmulanda999@gmail.com` and can be redirected with `WITHDRAWAL_RELAY_EMAIL`
 - Custody and trading: Fireblocks (`FIREBLOCKS_API_KEY`, `FIREBLOCKS_API_PRIVATE_KEY`)
 - Live crypto reference data: CoinGecko
 - Live forex reference data: Frankfurter
 
-The app intentionally fails closed if provider configuration is missing. A successful account OTP is not KYC approval. Wallet provisioning requires an approved KYC status, and trade execution remains disabled until a separately licensed exchange/liquidity provider is integrated.
+The app intentionally fails closed if provider configuration is missing. A successful account OTP is not KYC approval. Wallet provisioning and withdrawals require approved identity status. Deriv and Kraken are supported as deposit sources only: users withdraw crypto from those services to the network-specific addresses shown in the Deposit dialog. The addresses are shared, so the team must independently verify each transfer and match it to the correct account. The minimum deposit is $20 USD equivalent; the operator records the independently verified USD value. Deposits do not automatically credit a trading balance or execute trades.
 
-Withdrawal requests are authenticated, OTP-confirmed, stored with a manual-review status, and emailed to the configured agent relay. They do not execute a transfer. The operator must independently verify customer identity, compliance, balance, and destination before processing any manual withdrawal. Configure Gmail OAuth with the Gmail API `gmail.send` scope; never store the account password in this project.
+Withdrawal requests are authenticated, OTP-confirmed, stored with a manual-review status, and emailed to the configured agent relay. The minimum withdrawal is $5 USD equivalent, and the total requested amount is capped at $5,000 USD equivalent per user per UTC day. The app snapshots the USD equivalent at request time using CoinGecko. Requests do not execute a transfer; the operator must independently verify customer identity, compliance, balance, and destination before any manual processing. Configure Gmail OAuth with the Gmail API `gmail.send` scope; never store the account password in this project.
 
 Successful OTP sign-ups and sign-ins are stored in SQLite and can notify the Gmail relay. Notifications contain the account identifier and event time only; passwords, OTP codes, and session tokens are never emailed. Configure the Gmail sender/relay address and OAuth credentials as server-side environment secrets.
 
@@ -42,10 +42,10 @@ npm run admin -- identity approve <user-id>
 npm run admin -- identity reject <user-id>
 npm run admin -- withdrawal approve <request-id>
 npm run admin -- withdrawal reject <request-id>
-npm run admin -- deposit record <user-id> <asset-id> <network> <amount> <deposit-address> <transaction-hash>
+npm run admin -- deposit record <user-id> <asset-id> <network> <amount> <deposit-address> <transaction-hash> <verified-usd-value>
 ```
 
-Each command requires interactive confirmation and creates an operator audit record. Withdrawal approval only marks the request approved for manual processing; an agent still performs the transfer externally. The app does not yet monitor blockchains or automatically discover deposits: agents must verify each transaction independently before recording it. Do not treat the current shared deposit-address display as per-customer reconciliation.
+Each command requires interactive confirmation and creates an operator audit record. Only record a deposit after independently verifying the transaction and its USD value; deposits below $20 USD equivalent are rejected. Withdrawal approval only marks the request approved for manual processing; an agent still performs the transfer externally. The app does not monitor blockchains or automatically discover deposits. Do not treat the shared deposit addresses as per-customer reconciliation.
 
 ## Business details
 

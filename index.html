@@ -311,6 +311,9 @@
       .address-text { font-family: "IBM Plex Mono"; font-size: 12px; line-height: 1.5; word-break: break-all; }
       .copy-address { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--lime); color: var(--ink); font-size: 18px; }
       .deposit-warning { margin: 12px 0 0; border-radius: 10px; background: #2a2414; color: #f2dba8; padding: 12px 14px; font-size: 12px; line-height: 1.5; }
+      .deposit-source { display: grid; gap: 7px; margin: 14px 0; color: var(--muted); font-size: 12px; }
+      .deposit-source select { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #09110a; color: white; padding: 0 12px; }
+      .deposit-instructions { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
       .balance-actions { margin-top: 18px; display: flex; gap: 8px; }
       .balance-actions .btn { min-height: 42px; }
 
@@ -622,6 +625,14 @@
     <div class="modal" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="depositTitle">
       <div class="modal-card deposit-modal">
         <div class="modal-head"><h3 id="depositTitle">Deposit crypto</h3><button class="close-modal" id="closeDeposit" aria-label="Close">×</button></div>
+        <label class="deposit-source">Send from
+          <select id="depositSource">
+            <option value="kraken">Kraken</option>
+            <option value="deriv">Deriv</option>
+            <option value="wallet">Another wallet</option>
+          </select>
+        </label>
+        <p class="deposit-instructions" id="depositInstructions">In Kraken, choose Withdraw and send only an asset and network supported by Kraken to this address.</p>
         <div class="deposit-grid" id="depositNetworks">
           <button class="network-btn active" data-network="BTC"><span>₿</span>Bitcoin</button>
           <button class="network-btn" data-network="ETH"><span>◆</span>Ethereum</button>
@@ -634,13 +645,13 @@
           <button class="network-btn" data-network="HYPE"><span>H</span>HyperEVM</button>
         </div>
         <div class="deposit-address">
-          <small id="depositNetworkName">Bitcoin address</small>
+          <small id="depositNetworkName">Bitcoin network address · Shared</small>
           <div class="address-row">
-            <div class="address-text" id="depositAddress">Sign in and complete identity verification to get your personal deposit address.</div>
+            <div class="address-text" id="depositAddress">bc1qdnf9z02k3xvk5e820pwsseextls73dsyya240</div>
             <button class="copy-address" id="copyAddress" aria-label="Copy address">⧉</button>
           </div>
         </div>
-        <p class="deposit-warning" id="depositWarning">Only send Bitcoin assets to this address. Sending another asset may result in permanent loss.</p>
+        <p class="deposit-warning" id="depositWarning">Only send Bitcoin over the Bitcoin network to this shared address. Sending another asset or network may result in permanent loss. Minimum deposit: $20 USD equivalent. The team manually verifies transfers; deposits do not place trades automatically.</p>
       </div>
     </div>
 
@@ -654,8 +665,8 @@
           <button class="bank-action" data-bank-action="withdraw">Withdraw</button>
         </div>
         <div id="bankDepositView">
-          <div class="deposit-address"><small>Personal Fireblocks custody wallet</small><div class="address-row"><div class="address-text">Your personal receive addresses appear after sign-in and approved identity verification.</div></div></div>
-          <p class="deposit-warning">Deposits are cryptocurrency only. Crypto networks and assets must match the selected address.</p>
+          <div class="deposit-address"><small>Shared network-specific deposit addresses</small><div class="address-row"><div class="address-text">Choose Deposit to select Deriv or Kraken and view the correct address for each supported network.</div></div></div>
+          <p class="deposit-warning">Minimum deposit: $20 USD equivalent. The team verifies and records deposits manually. Do not send funds until you have checked the asset and network.</p>
           <div class="withdrawal-requests" id="depositActivity" aria-live="polite"></div>
           <p class="modal-copy">Deposit activity appears after an agent verifies the transaction on its blockchain and records it.</p>
         </div>
@@ -672,7 +683,7 @@
           <button class="btn btn-lime" id="swapConfirm" style="margin-top:14px">Review exchange</button>
         </div>
         <div id="bankWithdrawView" style="display:none">
-          <p class="modal-copy">Submit a withdrawal request for manual review. This does not transfer funds automatically.</p>
+          <p class="modal-copy">Minimum withdrawal: $5 USD equivalent. Daily limit: $5,000 USD equivalent per UTC day. Requests go to the team for manual approval; the app does not transfer funds automatically.</p>
           <div class="modal-fields">
             <select id="withdrawAsset"><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option><option value="BNB_BSC">BNB Smart Chain</option><option value="XRP">XRP</option><option value="TRX">TRON</option><option value="ZEC">ZEC</option></select>
             <input id="withdrawAmount" type="number" min="0" step="0.00000001" placeholder="Amount" />
@@ -996,13 +1007,26 @@
         BTC: { name: "Bitcoin address", address: "bc1qdnf9z02k3xvk5e820pwsseextls73dsyya240", warning: "Only send Bitcoin assets to this address. Sending another asset may result in permanent loss." },
         ETH: { name: "Ethereum address", address: ethereumAddress, warning: "Only send Ethereum network assets to this address. Sending another asset may result in permanent loss." },
         SOL: { name: "Solana address", address: "HEe3VyVo6GmSn134rC9vVWUiYYys88vwXfsh9GzdVJu", warning: "Only send Solana assets to this address. Sending another asset may result in permanent loss." },
-        BNB: { name: "BNB Smart Chain address", address: ethereumAddress, warning: "Only send BNB Smart Chain assets to this address. Sending another asset may result in permanent loss." },
-        ARB: { name: "Arbitrum address", address: ethereumAddress, warning: "Only send Arbitrum assets to this address. Sending another asset may result in permanent loss." },
+        BNB_BSC: { name: "BNB Smart Chain address", address: ethereumAddress, warning: "Only send BNB Smart Chain assets to this address. Sending another asset may result in permanent loss." },
+        ARB_ETH: { name: "Arbitrum address", address: ethereumAddress, warning: "Only send Arbitrum assets to this address. Sending another asset may result in permanent loss." },
         TRX: { name: "TRON address", address: "TEb99DWsgvnDAV5JK4U29Q3VuV85xfyb7YX", warning: "Only send TRON assets to this address. Sending another asset may result in permanent loss." },
         XRP: { name: "XRP Ledger address", address: "rDLcm7nh58gvMo24VTsLog47T8Rhk6CgYk", warning: "Only send XRP Ledger assets to this address. Sending another asset may result in permanent loss." },
         ZEC: { name: "Zcash address", address: "t1TaD6YwpFjDSkxntCVGjb2m4j3GNyKD3oc", warning: "Only send Zcash assets to this address. Sending another asset may result in permanent loss." },
         HYPE: { name: "HyperEVM address", address: ethereumAddress, warning: "Only send HyperEVM assets to this address. Sending another asset may result in permanent loss." }
       };
+      const sourceInstructions = {
+        kraken: "In Kraken, choose Withdraw and send only an asset and network supported by Kraken to this address.",
+        deriv: "In Deriv, choose Withdraw and send only an asset and network supported by Deriv to this address.",
+        wallet: "From your wallet, send only the selected asset over the matching network to this address."
+      };
+      let selectedDepositNetwork = "BTC";
+      function updateDepositDetails() {
+        const deposit = deposits[selectedDepositNetwork];
+        document.getElementById("depositNetworkName").textContent = `${deposit.name} · Shared`;
+        document.getElementById("depositAddress").textContent = deposit.address;
+        document.getElementById("depositWarning").textContent = `${deposit.warning} Minimum deposit: $20 USD equivalent. The team manually verifies transfers; deposits do not place trades automatically.`;
+        document.getElementById("depositInstructions").textContent = sourceInstructions[document.getElementById("depositSource").value];
+      }
 
       const depositModal = document.getElementById("depositModal");
       document.querySelectorAll("[data-deposit]").forEach(button => button.addEventListener("click", event => {
@@ -1011,13 +1035,12 @@
       }));
       document.getElementById("closeDeposit").addEventListener("click", () => depositModal.classList.remove("open"));
       depositModal.addEventListener("click", event => { if (event.target === depositModal) depositModal.classList.remove("open"); });
+      document.getElementById("depositSource").addEventListener("change", updateDepositDetails);
       document.querySelectorAll(".network-btn").forEach(button => button.addEventListener("click", () => {
         document.querySelectorAll(".network-btn").forEach(item => item.classList.remove("active"));
         button.classList.add("active");
-        const deposit = deposits[button.dataset.network];
-        document.getElementById("depositNetworkName").textContent = deposit.name;
-        document.getElementById("depositAddress").textContent = deposit.address;
-        document.getElementById("depositWarning").textContent = deposit.warning;
+        selectedDepositNetwork = button.dataset.network;
+        updateDepositDetails();
       }));
       document.getElementById("copyAddress").addEventListener("click", async event => {
         const address = document.getElementById("depositAddress").textContent;
@@ -1205,7 +1228,7 @@
           });
           const result = await response.json();
           status.textContent = response.ok
-            ? `Request ${result.id}: Pending team approval (usual review window 1–5 minutes). Notification: ${result.notification}. No funds have been transferred.`
+            ? `Request ${result.id}: approximately $${Number(result.amountUsd).toFixed(2)} USD. Pending team approval. Relay notification: ${result.notification}. No funds have been transferred.`
             : result.error;
           if (response.ok) loadWithdrawalRequests();
         } catch {
@@ -1233,7 +1256,10 @@
               : request.status === "approved_for_manual_processing"
                 ? "Approved for manual processing · no transfer sent by the app"
                 : request.status;
-            item.textContent = `${request.assetId} ${request.amount} · ${status} · ${request.id}`;
+            const usdValue = Number.isInteger(request.amountUsdCents)
+              ? ` · approximately $${(request.amountUsdCents / 100).toFixed(2)} USD`
+              : "";
+            item.textContent = `${request.assetId} ${request.amount}${usdValue} · ${status} · ${request.id}`;
             container.appendChild(item);
           });
         } catch {

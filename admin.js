@@ -16,6 +16,8 @@ db.exec(`
     created_at TEXT NOT NULL
   );
 `);
+const depositColumns = db.prepare("PRAGMA table_info(deposit_events)").all().map(column => column.name);
+if (!depositColumns.includes("usd_value_cents")) db.exec("ALTER TABLE deposit_events ADD COLUMN usd_value_cents INTEGER");
 const rl = readline.createInterface({ input: stdin, output: stdout });
 
 async function confirm(action, subject) {
@@ -29,20 +31,23 @@ async function confirm(action, subject) {
 }
 
 async function main() {
-  if (resource === "deposit" && id === "record" && details.length === 5) {
-    const [assetId, network, amount, depositAddress, transactionHash] = details;
+  if (resource === "deposit" && id === "record" && details.length === 6) {
+    const [assetId, network, amount, depositAddress, transactionHash, usdValue] = details;
     const user = db.prepare("SELECT id, identifier FROM users WHERE id=?").get(decision);
     if (!user) throw new Error("Customer account not found");
     if (!/^[A-Z0-9_]{2,30}$/.test(assetId) || !/^[0-9]+(?:\.[0-9]{1,18})?$/.test(amount) || Number(amount) <= 0 ||
       !/^[a-zA-Z0-9_-]{2,40}$/.test(network) || depositAddress.length < 8 || depositAddress.length > 200 ||
-      transactionHash.length < 16 || transactionHash.length > 200 || /[\r\n]/.test(depositAddress + transactionHash)) {
+      transactionHash.length < 16 || transactionHash.length > 200 || /[\r\n]/.test(depositAddress + transactionHash) ||
+      !/^[0-9]+(?:\.[0-9]{1,2})?$/.test(usdValue) || Number(usdValue) < 20) {
       throw new Error("Deposit details are invalid");
     }
-    if (!await confirm("record verified deposit", `${assetId} ${amount} for ${user.identifier}; transaction ${transactionHash}`)) return;
+    const usdValueCents = Math.round(Number(usdValue) * 100);
+    if (!Number.isSafeInteger(usdValueCents)) throw new Error("Verified USD value is outside the supported range");
+    if (!await confirm("record verified deposit", `${assetId} ${amount} (~$${(usdValueCents / 100).toFixed(2)}) for ${user.identifier}; transaction ${transactionHash}`)) return;
     const now = new Date().toISOString();
     const depositId = require("node:crypto").randomUUID();
-    db.prepare("INSERT INTO deposit_events (id, user_id, asset_id, network, amount, deposit_address, transaction_hash, status, confirmations, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(
-      depositId, user.id, assetId, network, amount, depositAddress, transactionHash, "confirmed", 1, now
+    db.prepare("INSERT INTO deposit_events (id, user_id, asset_id, network, amount, deposit_address, transaction_hash, status, confirmations, usd_value_cents, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(
+      depositId, user.id, assetId, network, amount, depositAddress, transactionHash, "confirmed", 1, usdValueCents, now
     );
     db.prepare("INSERT INTO operator_reviews (id, resource_type, resource_id, decision, operator, created_at) VALUES (?, ?, ?, ?, ?, ?)").run(
       require("node:crypto").randomUUID(), "deposit", depositId, "recorded_after_manual_chain_check", process.env.OPERATOR_NAME || os.userInfo().username, now
@@ -99,9 +104,9 @@ async function main() {
     "  npm run admin -- identity reject <user-id>",
     "  npm run admin -- withdrawal approve <request-id>",
     "  npm run admin -- withdrawal reject <request-id>",
-    "  npm run admin -- deposit record <user-id> <asset-id> <network> <amount> <deposit-address> <transaction-hash>",
+    "  npm run admin -- deposit record <user-id> <asset-id> <network> <amount> <deposit-address> <transaction-hash> <verified-usd-value>",
     "",
-    "Review identity and compliance evidence outside this app before approving. Withdrawal approval records authorization for manual processing; it never sends funds."
+    "Review identity and compliance evidence outside this app before approving. Deposit USD values must be independently verified and at least $20. Withdrawal approval records authorization for manual processing; it never sends funds."
   ].join("\n"));
   process.exitCode = 2;
 }
